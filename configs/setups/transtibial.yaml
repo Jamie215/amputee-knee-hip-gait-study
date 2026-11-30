@@ -1,0 +1,16 @@
+# Transtibial (below-knee) amputation on the LEFT, intact RIGHT leg.
+name: transtibial
+hardware: hub
+sample_rate_hz: 100
+side: left
+segments:
+  - {name: pelvis,  node: 0, placement: "sacrum", kind: body}
+  - {name: thigh_r, node: 1, placement: "lateral femur", kind: body}
+  - {name: shank_r, node: 2, placement: "lateral, over the fibula", kind: body}
+  - {name: thigh_l, node: 3, placement: "lateral femur", kind: body}
+  - {name: socket_l, node: 4, placement: "socket lateral wall", kind: socket}
+joints:
+  - {name: hip_r,  parent: pelvis,  child: thigh_r,  type: ball}
+  - {name: knee_r, parent: thigh_r, child: shank_r,  type: hinge}
+  - {name: hip_l,  parent: pelvis,  child: thigh_l,  type: ball}
+  - {name: knee_l, parent: thigh_l, child: socket_l, type: hinge}

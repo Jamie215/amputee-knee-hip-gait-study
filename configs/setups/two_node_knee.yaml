@@ -1,0 +1,11 @@
+# The EXISTING hardware: two Nano 33 BLE Rev2 boards, wired (UART), central on the thigh.
+# Node ids for legacy_dual hardware: 'thigh' = central board (USB), 'shank' = peripheral.
+name: two_node_knee
+hardware: legacy_dual
+sample_rate_hz: 50
+side: right
+segments:
+  - {name: thigh, node: thigh, placement: "lateral femur, mid-thigh", kind: body}
+  - {name: shank, node: shank, placement: "lateral, over the fibula", kind: body}
+joints:
+  - {name: knee, parent: thigh, child: shank, type: hinge}

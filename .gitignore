@@ -1,0 +1,13 @@
+# Never commit recordings or patient data
+data/
+recordings/
+*.csv
+!tests/data/*.csv
+*.log
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/

@@ -1,0 +1,12 @@
+# Three nodes: one hip and one knee (a natural next step after the 2-node prototype).
+name: hip_knee_one_leg
+hardware: hub
+sample_rate_hz: 100
+side: right
+segments:
+  - {name: pelvis, node: 0, placement: "sacrum", kind: body}
+  - {name: thigh,  node: 1, placement: "lateral femur", kind: body}
+  - {name: shank,  node: 2, placement: "lateral, over the fibula", kind: body}
+joints:
+  - {name: hip,  parent: pelvis, child: thigh, type: ball}
+  - {name: knee, parent: thigh,  child: shank, type: hinge}
