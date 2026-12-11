@@ -50,14 +50,19 @@ gaitimu process data/rec1 --event reference:ref:1:4:knee=5
 - **Units:** SI inside the code (m/s², rad/s, s, m); degrees only in outputs and user-facing text.
 - **Quaternions:** (w, x, y, z), Hamilton product. `q_AB` maps frame B → frame A. Frames are right-handed.
 - **Lever arm `o`:** the vector from the joint centre to the sensor, in the sensor frame.
-- **The BMI270 x-axis flip in the firmware must stay.** The Arduino library returns a reflected frame.
-- **Every algorithm change needs a simulator-based test with ground truth** (`sources/simulator.py`).
+- **Every algorithm change needs a simulator-based test with ground truth** (`sources/simulator.py`). The `algorithm-change` skill has the steps.
 
 ## Constraints
-- Firmware cannot be flashed or bench-tested from a cloud session. Say so, and give the user flashing and check steps.
+- Firmware rules (BMI270 x-axis flip, no flashing from the cloud) are in `firmware/CLAUDE.md`. The `firmware-change` skill has the steps.
 - Never commit recordings or patient data. `data/`, `recordings/` and `*.csv` are git-ignored.
-- The user prefers explanations at **first-year-undergraduate level**, in plain language, with analogies.
-- Explaining theory is welcome. Avoid jargon without a definition.
+
+## Hooks and permissions (`.claude/settings.json`)
+- `.claude/hooks/guard-bash.sh` blocks `git push` to `main`, `git add -f`, and commits that stage `*.csv`, `*.bin`, `data/` or `recordings/` (test fixtures in `tests/data/*.csv` are allowed). If it blocks a commit, unstage the file with `git restore --staged <file>`.
+- `pytest` and the `gaitimu selftest/simulate/process` commands run without a permission prompt.
+
+## Skills (`.claude/skills/`)
+- `algorithm-change`: change an algorithm and prove it against simulator ground truth.
+- `firmware-change`: change the sketches or the serial/UART format, and hand over flashing steps.
 
 ## Pointers
 - `docs/decisions.md` and `docs/specifications.md`
