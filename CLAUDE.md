@@ -51,13 +51,17 @@ gaitimu process data/rec1 --event reference:ref:1:4:knee=5
 - **Quaternions:** (w, x, y, z), Hamilton product. `q_AB` maps frame B → frame A. Frames are right-handed.
 - **Lever arm `o`:** the vector from the joint centre to the sensor, in the sensor frame.
 - **The BMI270 x-axis flip in the firmware must stay.** The Arduino library returns a reflected frame.
-- **Every algorithm change needs a simulator-based test with ground truth** (`sources/simulator.py`).
+- **Every algorithm change needs a simulator-based test with ground truth** (`sources/simulator.py`). The `algorithm-change` skill has the steps.
 
 ## Constraints
-- Firmware cannot be flashed or bench-tested from a cloud session. Say so, and give the user flashing and check steps.
+- Firmware cannot be flashed or bench-tested from a cloud session. Say so, and give the user flashing and check steps. The `firmware-change` skill has the steps.
 - Never commit recordings or patient data. `data/`, `recordings/` and `*.csv` are git-ignored.
 - The user prefers explanations at **first-year-undergraduate level**, in plain language, with analogies.
 - Explaining theory is welcome. Avoid jargon without a definition.
+
+## Skills (`.claude/skills/`)
+- `algorithm-change`: change an algorithm and prove it against simulator ground truth.
+- `firmware-change`: change the sketches or the serial/UART format, and hand over flashing steps.
 
 ## Pointers
 - `docs/decisions.md` and `docs/specifications.md`
