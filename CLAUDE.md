@@ -56,6 +56,10 @@ gaitimu process data/rec1 --event reference:ref:1:4:knee=5
 - Firmware rules (BMI270 x-axis flip, no flashing from the cloud) are in `firmware/CLAUDE.md`. The `firmware-change` skill has the steps.
 - Never commit recordings or patient data. `data/`, `recordings/` and `*.csv` are git-ignored.
 
+## Hooks and permissions (`.claude/settings.json`)
+- `.claude/hooks/guard-bash.sh` blocks `git push` to `main`, `git add -f`, and commits that stage `*.csv`, `*.bin`, `data/` or `recordings/` (test fixtures in `tests/data/*.csv` are allowed). If it blocks a commit, unstage the file with `git restore --staged <file>`.
+- `pytest` and the `gaitimu selftest/simulate/process` commands run without a permission prompt.
+
 ## Skills (`.claude/skills/`)
 - `algorithm-change`: change an algorithm and prove it against simulator ground truth.
 - `firmware-change`: change the sketches or the serial/UART format, and hand over flashing steps.
