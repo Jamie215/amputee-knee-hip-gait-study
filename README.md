@@ -42,6 +42,11 @@ gaitimu process data/rec1 --event still:bias:0:4 --event reference:ref:5:8:knee=
 ```
 Outputs: `angles.csv` (joint angles in degrees, plus validity and uncertainty) and `quality.json` (calibration checks in plain language).
 
+**Bench check** of a hardware recording: sample rate, lost lines, matched samples and timing between the boards, each marked `ok` or `!!`, then PASS or FAIL. Add `--ruler` when both boards were taped to one ruler and swung, to measure their time offset:
+```bash
+gaitimu check data/rec1
+```
+
 ## Session protocol (short version)
 1. **Still** about 4 s: gyroscope bias.
 2. **Reference pose:** hold still while the clinician measures each joint with a goniometer, and enter the reading.

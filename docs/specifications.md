@@ -18,7 +18,7 @@ Each row reads "The prototype shall…". Values marked (proposed) still need the
 | P4 | no drift over a recording | ≤ 1° over 10 min (proposed; recordings are 5–10 min) | full-length protocol | to test |
 | P5 | low noise at rest | SD ≤ 0.1° | static hold | old prototype ≈ 0.01° |
 | P6 | sample fast enough for gait | 50 Hz now; 100 Hz target | timestamps | 50 Hz |
-| P7 | time-align nodes | ≤ 10 ms, target ≤ 3 ms | `io/timealign.check_pairing` | firmware v2 written |
+| P7 | time-align nodes | ≤ 10 ms, target ≤ 3 ms | `gaitimu check` (board clocks) and `gaitimu check --ruler` (rigid-ruler swing) | firmware v2 written |
 | P8 | deliver data reliably | ≥ 99 % valid; losses detectable | sequence numbers | ✓ design |
 | H1 | connect units | wired (magnetic connectors to explore) | build | existing wired |
 | H2 | support 2–5+ nodes | 5 for transtibial, 4–5 transfemoral | build | 2 now; hub planned |
