@@ -84,13 +84,18 @@ def cmd_record(args) -> int:
     builder = LegacyRecordingBuilder(setup)
     t_start = time.monotonic()
     last_report = t_start
+    t_first = None          # arrival of the first data line = time 0 of the saved recording
     n_last = 0
     print("Opening the port starts a collection: keep BOTH boards still for ~4 s (gyro bias). Ctrl+C to stop.")
+    if args.monitor:
+        print("The seconds column is recording time (0 = first saved sample): use it for event times.")
     try:
         for line in read_serial_lines(args.port, args.baud):
             now = time.monotonic()
             if line is not None:
                 s = builder.add_line(line)
+                if s is not None and t_first is None:
+                    t_first = now
                 if s is None and line.startswith("#") and args.monitor:
                     print(line.rstrip())
             if args.monitor and now - last_report >= 1.0 and builder.samples:
@@ -100,7 +105,7 @@ def cmd_record(args) -> int:
                 pv = np.mean([x.periph_valid for x in new]) * 100 if new else 0
                 link = [x.link_us for x in new if x.link_us > 0]
                 fmt = S[-1].kind
-                msg = f"{now - t_start:6.1f}s  {len(new):3d} lines/s  format={fmt}  shank valid {pv:5.1f}%"
+                msg = f"{now - t_first:6.1f}s  {len(new):3d} lines/s  format={fmt}  shank valid {pv:5.1f}%"
                 if link:
                     msg += f"  {'pair' if fmt == 'G' else 'age'} {np.median(link) / 1000:.1f} ms"
                 if fmt == "D":

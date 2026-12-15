@@ -84,3 +84,31 @@ def test_check_flags_pairing_jitter(knee_setup, tmp_path, capsys):
     rec = build(knee_setup, g_lines(clock_jitter_us=4000))
     assert run_check(tmp_path, rec) == 1
     assert "!!  pairing jitter" in capsys.readouterr().out
+
+
+def test_record_monitor_clock_starts_at_first_saved_sample(knee_setup, tmp_path, monkeypatch, capsys):
+    """The monitor's seconds column must match recording time, not time since the port opened
+    (the boards spend ~3 s calibrating before the first data line)."""
+    import gaitimu.cli as cli
+    import gaitimu.sources.legacy_dual_source as lds
+
+    clock = {"t": 100.0}
+    monkeypatch.setattr(cli.time, "monotonic", lambda: clock["t"])
+
+    def fake_port(port, baud):
+        clock["t"] += 3.5                       # calibration pause before any data
+        yield "# collecting: calibrating, hold still ~3 s\n"
+        for ln in g_lines(n=150):
+            clock["t"] += 0.02
+            yield ln + "\n"
+
+    monkeypatch.setattr(lds, "read_serial_lines", fake_port)
+    assert main(["record", "--port", "x", "--setup", str(knee_setup_path()), "--out",
+                 str(tmp_path / "r"), "--monitor"]) == 0
+    first = [ln for ln in capsys.readouterr().out.splitlines() if "lines/s" in ln][0]
+    assert float(first.split("s")[0]) < 1.5      # ~1 s, not ~4.5 s
+
+
+def knee_setup_path():
+    from pathlib import Path
+    return Path(__file__).resolve().parents[1] / "configs" / "setups" / "two_node_knee.yaml"
