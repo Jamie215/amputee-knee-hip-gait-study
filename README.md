@@ -59,7 +59,6 @@ Details: `docs/calibration_protocol.md`.
 | `docs/hardware.md` | the existing two-board setup, and the planned plug-and-play hub |
 | `docs/protocol.md` | the serial line format (G line) and the future hub's binary frame |
 | `docs/calibration_protocol.md` | step-by-step session procedure |
-| `docs/sop_bench_test.md` | SOP: first bench test of the v2 firmware on the two boards |
 
 ## Status
 | Area | State |

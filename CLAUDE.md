@@ -33,7 +33,7 @@ The study measures **hip and knee joint contractures** and how they affect prost
   - `cli.py`
 - `firmware/legacy_dual/`: v2 sketches for the existing boards (G line with raw gyro + token sync)
 - `configs/setups/`: two_node_knee (existing hardware), hip_knee_one_leg, transfemoral, transtibial
-- `docs/`: architecture, protocol, hardware, calibration_protocol, specifications, decisions, sop_bench_test
+- `docs/`: architecture, protocol, hardware, calibration_protocol, specifications, decisions
 - `tests/`: pytest; the simulator provides ground truth
 
 ## Commands
@@ -44,7 +44,6 @@ gaitimu selftest
 gaitimu simulate --setup configs/setups/hip_knee_one_leg.yaml --out data/sim1
 gaitimu record --port /dev/ttyACM0 --setup configs/setups/two_node_knee.yaml --out data/rec1 --monitor
 gaitimu process data/rec1 --event reference:ref:1:4:knee=5
-gaitimu check data/rec1 [--ruler]     # bench check: rate, lost lines, matching, timing
 ```
 
 ## Conventions
