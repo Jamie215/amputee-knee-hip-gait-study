@@ -64,6 +64,38 @@ def check_pairing(t_ref: np.ndarray, t_other: np.ndarray, valid: np.ndarray = No
     )
 
 
+def rigid_lag_s(gyr_a: np.ndarray, gyr_b: np.ndarray, fs: float,
+                valid: np.ndarray = None, max_lag_samples: int = 5) -> float:
+    """Time offset (s) between two gyros fixed to ONE rigid object (bench test).
+
+    On a rigid object both sensors turn at the same speed at every instant, whatever
+    way each is mounted, so the size of the angular velocity |w| must match. We
+    cross-correlate |w_a| and |w_b| and refine the peak between samples with a
+    parabola. Positive = sensor b's data arrives LATE (b lags a).
+    Needs vigorous movement; on still data the result is meaningless (NaN).
+    """
+    a = np.linalg.norm(np.asarray(gyr_a, float), axis=1)
+    b = np.linalg.norm(np.asarray(gyr_b, float), axis=1)
+    m = np.isfinite(a) & np.isfinite(b)
+    if valid is not None:
+        m &= np.asarray(valid, bool)
+    if m.sum() < 10 * max_lag_samples or np.std(a[m]) < np.radians(20):
+        return float("nan")
+    a = np.where(m, a - a[m].mean(), 0.0)
+    b = np.where(m, b - b[m].mean(), 0.0)
+    L = max_lag_samples
+    lags = np.arange(-L, L + 1)
+    c = np.array([np.dot(a[L:-L], np.roll(b, -k)[L:-L]) for k in lags])
+    k = int(np.argmax(c))
+    frac = 0.0
+    if 0 < k < len(c) - 1:
+        y0, y1, y2 = c[k - 1], c[k], c[k + 1]
+        den = y0 - 2 * y1 + y2
+        if den != 0:
+            frac = 0.5 * (y0 - y2) / den
+    return float((lags[k] + frac) / fs)
+
+
 def resample(t_src: np.ndarray, x: np.ndarray, t_dst: np.ndarray) -> np.ndarray:
     """Linear interpolation of x(t_src) onto t_dst, per column. NaN outside the range."""
     x = np.asarray(x, float)
