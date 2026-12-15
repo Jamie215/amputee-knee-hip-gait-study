@@ -27,7 +27,11 @@ What to look for:
 
 **If `timeouts` is non-zero,** the read + reply doesn't fit the 17 ms window. Try `#define FAST_I2C 1` in both sketches (400 kHz IMU bus), and report the CDIAG numbers.
 
-**Alignment test:** tape both boards to one rigid ruler and swing it fast. `gaitimu process` should then read about 0° throughout.
+Then run `gaitimu check data/check`. It prints `ok` or `!!` for the sample rate, lost lines, matched ticks and pairing jitter, then PASS or FAIL.
+
+**Alignment test:** tape both boards to one rigid ruler, swing it fast, then run `gaitimu check <recording> --ruler`. It measures the time offset between the boards from the movement itself (target ≤ 3 ms).
+
+The full step-by-step procedure, with a results sheet: `docs/sop_bench_test.md`.
 
 **Old GUI:** set `EMIT_D_LINE 1` in the central so `knee_gui.py` from the old repo still works (no gyro then).
 
