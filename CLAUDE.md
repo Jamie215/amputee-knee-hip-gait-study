@@ -44,6 +44,7 @@ gaitimu selftest
 gaitimu simulate --setup configs/setups/hip_knee_one_leg.yaml --out data/sim1
 gaitimu record --port /dev/ttyACM0 --setup configs/setups/two_node_knee.yaml --out data/rec1 --monitor
 gaitimu process data/rec1 --event reference:ref:1:4:knee=5
+gaitimu check data/rec1 [--ruler]   # bench check: rate, lost lines, matching, timing
 ```
 
 ## Conventions
@@ -58,7 +59,7 @@ gaitimu process data/rec1 --event reference:ref:1:4:knee=5
 
 ## Hooks and permissions (`.claude/settings.json`)
 - `.claude/hooks/guard-bash.sh` blocks `git push` to `main`, `git add -f`, and commits that stage `*.csv`, `*.bin`, `data/` or `recordings/` (test fixtures in `tests/data/*.csv` are allowed). If it blocks a commit, unstage the file with `git restore --staged <file>`.
-- `pytest` and the `gaitimu selftest/simulate/process` commands run without a permission prompt.
+- `pytest` and the `gaitimu selftest/simulate/process/check` commands run without a permission prompt.
 
 ## Skills (`.claude/skills/`)
 - `algorithm-change`: change an algorithm and prove it against simulator ground truth.
